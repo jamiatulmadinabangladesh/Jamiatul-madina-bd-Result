@@ -837,5 +837,1098 @@
       }
     })();
   </script>
+  <!-- ==================== COMPLETE RECHECK RESULT, PAYMENT & FULL-A4 PRINT/PDF MODULE ==================== -->
+<style id="jtmRecheckModuleStyle">
+  @keyframes jtmBounceBtn {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-6px); }
+    65% { transform: translateY(-2px); }
+  }
+
+  .jtm-recheck-bounce-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 2px solid #f59e0b;
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(217, 119, 6, 0.25);
+    animation: jtmBounceBtn 1.5s ease-in-out infinite;
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+  .jtm-recheck-bounce-btn:hover {
+    animation-play-state: paused;
+    filter: brightness(1.06);
+  }
+  .jtm-recheck-bounce-btn.expired {
+    animation: none;
+    background: #64748b;
+    border-color: #475569;
+    box-shadow: none;
+  }
+
+  .jtm-print-pdf-btn,
+  .jtm-img-dl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+  .jtm-print-pdf-btn {
+    background: #0f4c3a;
+    box-shadow: 0 8px 18px rgba(15, 76, 58, 0.22);
+  }
+  .jtm-print-pdf-btn:hover { background: #0b3b2d; }
+
+  .jtm-img-dl-btn {
+    background: #1d4ed8;
+    box-shadow: 0 8px 18px rgba(29, 78, 216, 0.22);
+  }
+  .jtm-img-dl-btn:hover { background: #1e40af; }
+
+  .jtm-marksheet-action-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 720px;
+    margin: 16px auto 12px;
+    padding: 0 4px;
+  }
+
+  .jtm-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4200;
+    padding: 14px;
+  }
+  .jtm-modal-backdrop.jtm-hidden { display: none !important; }
+
+  .jtm-modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 760px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+    border-top: 5px solid #0f4c3a;
+  }
+  .jtm-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .jtm-modal-head h3 { margin: 0; color: #0f4c3a; font-size: 1.15rem; }
+
+  .jtm-payment-box {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .jtm-pay-instruction {
+    font-size: 0.84rem;
+    color: #334155;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-bottom: 12px;
+  }
+  .jtm-payment-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .jtm-pay-card {
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+  .jtm-pay-card.bkash { border-left: 5px solid #e2136e; }
+  .jtm-pay-card.nagad { border-left: 5px solid #f7941d; }
+  .jtm-pay-number-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .jtm-pay-copy-btn {
+    padding: 4px 10px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .jtm-pay-copy-btn:hover { background: #e2e8f0; }
+
+  .jtm-status-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .jtm-status-pending { background: #fef3c7; color: #92400e; }
+  .jtm-status-approved { background: #dcfce7; color: #166534; }
+  .jtm-status-completed { background: #e0f2fe; color: #0369a1; }
+
+  .jtm-edit-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .jtm-edit-sub-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  /* Full-A4 live print rules */
+  .jtm-print-hidden { display: none !important; }
+  .jtm-print-target {
+    width: 198mm !important;
+    max-width: 198mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    zoom: 1 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 5mm;
+    }
+    html, body {
+      width: 210mm !important;
+      min-width: 210mm !important;
+      height: auto !important;
+      overflow: visible !important;
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body.jtm-live-printing .jtm-marksheet-action-bar,
+    body.jtm-live-printing .jtm-modal-backdrop,
+    body.jtm-live-printing .no-print,
+    body.jtm-live-printing footer,
+    body.jtm-live-printing nav,
+    body.jtm-live-printing header {
+      display: none !important;
+    }
+    body.jtm-live-printing .jtm-print-target,
+    body.jtm-live-printing .jtm-print-target * {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      transform: none !important;
+      zoom: 1 !important;
+    }
+    body.jtm-live-printing .jtm-print-target img,
+    body.jtm-live-printing .jtm-print-target svg {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+    body.jtm-live-printing .jtm-print-target table {
+      width: 100% !important;
+      table-layout: auto !important;
+      font-size: 11px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    body.jtm-live-printing .jtm-print-target tr {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .jtm-payment-methods { grid-template-columns: 1fr; }
+    .jtm-marksheet-action-bar { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- Student Recheck Application Modal -->
+<div id="jtmRecheckApplyModal" class="jtm-modal-backdrop jtm-hidden" role="dialog" aria-modal="true">
+  <div class="jtm-modal-card">
+    <div class="jtm-modal-head">
+      <h3>রিচেক রেজাল্ট আবেদন ফর্ম</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="jtmCloseRecheckApply">✕</button>
+    </div>
+
+    <div id="jtmRecheckDeadlineBanner" class="alert alert-info" style="font-size:0.86rem; margin-bottom:14px;"></div>
+
+    <form id="jtmRecheckApplyForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>মাদ্রাসা নির্বাচন করুন *</label>
+          <select id="jtmRecheckMadrasah" required></select>
+        </div>
+        <div class="form-group">
+          <label>ক্লাস নির্বাচন করুন *</label>
+          <select id="jtmRecheckClass" required></select>
+        </div>
+        <div class="form-group">
+          <label>ছাত্রের নাম</label>
+          <input type="text" id="jtmRecheckStudentName" placeholder="ছাত্রের নাম লিখুন" />
+        </div>
+        <div class="form-group">
+          <label>রোল / রেজিস্ট্রেশন নাম্বার</label>
+          <input type="text" id="jtmRecheckRollReg" placeholder="রোল বা রেজিস্ট্রেশন নং" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>যে সাবজেক্ট রিচেক করতে চান *</label>
+        <input type="text" id="jtmRecheckSubjects" placeholder="যেমন: হাদিস, ফিকহ, আরবি প্রথম পত্র" required />
+      </div>
+
+      <div class="jtm-payment-box">
+        <div class="jtm-pay-instruction">
+          নিচের অ্যাডমিন-নির্ধারিত <strong>বিকাশ</strong> বা <strong>নগদ</strong> নম্বরে টাকা পাঠিয়ে (Send Money / Payment) প্রাপ্ত <strong>TrxID</strong>, <strong>টাকার পরিমাণ</strong> ও <strong>প্রেরকের নম্বর</strong> নিচে দিন। (নিরাপত্তার স্বার্থে কোনো পাসওয়ার্ড/PIN চাওয়া হয় না।)
+        </div>
+        <div class="jtm-payment-methods">
+          <div class="jtm-pay-card bkash">
+            <div style="font-weight:800; color:#e2136e;">বিকাশ নম্বর</div>
+            <div class="jtm-pay-number-row">
+              <span id="jtmDisplayBkashNum" style="font-weight:700;">নির্ধারিত নয়</span>
+              <button type="button" class="jtm-pay-copy-btn" data-copy-target="jtmDisplayBkashNum">কপি</button>
+            </div>
+          </div>
+          <div class="jtm-pay-card nagad">
+            <div style="font-weight:800; color:#d97706;">নগদ নম্বর</div>
+            <div class="jtm-pay-number-row">
+              <span id="jtmDisplayNagadNum" style="font-weight:700;">নির্ধারিত নয়</span>
+              <button type="button" class="jtm-pay-copy-btn" data-copy-target="jtmDisplayNagadNum">কপি</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>মাধ্যম *</label>
+            <select id="jtmPaymentMethod" required>
+              <option value="bKash">বিকাশ (bKash)</option>
+              <option value="Nagad">নগদ (Nagad)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>টাকার পরিমাণ (৳) *</label>
+            <input type="number" min="1" id="jtmPaymentAmount" placeholder="যেমন: 200" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>প্রেরকের নম্বর / TrxID *</label>
+            <input type="text" id="jtmPaymentTrx" placeholder="017XXXXXXXX / TRX..." required />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+        <button type="button" class="btn btn-outline" id="jtmCancelRecheckApply">বাতিল</button>
+        <button type="submit" class="btn btn-primary" id="jtmSubmitRecheckBtn">আবেদন করুন</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Recheck Management Modal -->
+<div id="jtmAdminRecheckModal" class="jtm-modal-backdrop jtm-hidden" role="dialog" aria-modal="true">
+  <div class="jtm-modal-card" style="max-width:1040px;">
+    <div class="jtm-modal-head">
+      <h3>অ্যাডমিন প্যানেল — রিচেক রেজাল্ট ব্যবস্থাপনা</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="jtmCloseAdminRecheck">✕</button>
+    </div>
+
+    <form id="jtmAdminRecheckConfigForm" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:14px 16px; margin-bottom:18px;">
+      <h4 style="color:#0f4c3a; margin-bottom:10px;">পেমেন্ট নাম্বার ও আবেদনের শেষ তারিখ সেটিংস</h4>
+      <div class="grid-3">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>বিকাশ নাম্বার</label>
+          <input type="text" id="jtmCfgBkashInput" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>নগদ নাম্বার</label>
+          <input type="text" id="jtmCfgNagadInput" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>আবেদনের শেষ তারিখ (Deadline)</label>
+          <input type="date" id="jtmCfgDeadlineInput" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button type="submit" class="btn btn-success btn-sm">সেটিংস সংরক্ষণ করুন</button>
+      </div>
+    </form>
+
+    <div class="panel-header" style="margin-bottom:10px;">
+      <h3>রিচেক রেজাল্ট আবেদনের তালিকা</h3>
+      <span id="jtmRecheckCountLabel" class="badge" style="background:#e2e8f0; color:#0f172a;">0টি আবেদন</span>
+    </div>
+
+    <div class="table-container" style="max-height:420px; overflow-y:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>তারিখ</th>
+            <th>ছাত্র / রোল</th>
+            <th>মাদ্রাসা</th>
+            <th>ক্লাস</th>
+            <th>সাবজেক্ট</th>
+            <th>পেমেন্ট</th>
+            <th>স্ট্যাটাস</th>
+            <th>অ্যাকশন</th>
+          </tr>
+        </thead>
+        <tbody id="jtmAdminRecheckTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Edit Recheck Subject Marks Modal -->
+<div id="jtmEditRecheckMarksModal" class="jtm-modal-backdrop jtm-hidden" role="dialog" aria-modal="true" style="z-index:4300;">
+  <div class="jtm-modal-card" style="max-width:680px;">
+    <div class="jtm-modal-head">
+      <h3>রিচেক সাবজেক্ট নম্বর এডিট ও সিঙ্ক</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="jtmCloseEditMarks">✕</button>
+    </div>
+
+    <div id="jtmEditStudentMeta" style="background:#f1f5f9; border-radius:10px; padding:10px 14px; font-size:0.9rem; margin-bottom:12px;"></div>
+
+    <form id="jtmEditRecheckMarksForm">
+      <input type="hidden" id="jtmEditAppId" />
+      <div id="jtmEditSubjectsContainer" class="jtm-edit-sub-grid"></div>
+
+      <div class="form-group" style="margin-top:12px;">
+        <label>পরিবর্তিত স্ট্যাটাস</label>
+        <select id="jtmEditAppStatus">
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+        <button type="button" class="btn btn-outline" id="jtmCancelEditMarks">বাতিল</button>
+        <button type="submit" class="btn btn-primary">নম্বর আপডেট ও Firebase সিঙ্ক</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script id="jtmRecheckModuleScript">
+(function () {
+  const STORAGE_CFG_KEY = "jtm_recheck_config_v1";
+  const STORAGE_APPS_KEY = "jtm_recheck_applications_v1";
+
+  let recheckConfig = { bkash: "", nagad: "", deadline: "" };
+  let recheckApps = [];
+  let rtDb = null;
+  let activeMarksheetEl = null;
+
+  try {
+    const savedCfg = JSON.parse(localStorage.getItem(STORAGE_CFG_KEY));
+    if (savedCfg && typeof savedCfg === "object") recheckConfig = { ...recheckConfig, ...savedCfg };
+  } catch (e) {}
+
+  try {
+    const savedApps = JSON.parse(localStorage.getItem(STORAGE_APPS_KEY));
+    if (Array.isArray(savedApps)) recheckApps = savedApps;
+  } catch (e) {}
+
+  function initFirebaseIfReady() {
+    if (rtDb) return rtDb;
+    try {
+      if (typeof firebase !== "undefined" && firebase.apps && firebase.apps.length) {
+        rtDb = firebase.database();
+        rtDb.ref("jtm_portal/recheckConfig").on("value", (snap) => {
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            recheckConfig = {
+              bkash: val.bkash || "",
+              nagad: val.nagad || "",
+              deadline: val.deadline || ""
+            };
+            localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(recheckConfig));
+            syncRecheckUI();
+          }
+        });
+        rtDb.ref("jtm_portal/recheckApplications").on("value", (snap) => {
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            recheckApps = Object.values(val).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(recheckApps));
+            renderAdminRecheckTable();
+          }
+        });
+      }
+    } catch (e) {}
+    return rtDb;
+  }
+
+  function saveConfigRemote() {
+    localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(recheckConfig));
+    const db = initFirebaseIfReady();
+    if (db) db.ref("jtm_portal/recheckConfig").set(recheckConfig).catch(() => {});
+  }
+
+  function saveAppRemote(appItem) {
+    localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(recheckApps));
+    const db = initFirebaseIfReady();
+    if (db && appItem && appItem.id) {
+      db.ref("jtm_portal/recheckApplications/" + appItem.id).set(appItem).catch(() => {});
+    }
+  }
+
+  function deleteAppRemote(appId) {
+    localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(recheckApps));
+    const db = initFirebaseIfReady();
+    if (db) db.ref("jtm_portal/recheckApplications/" + appId).remove().catch(() => {});
+  }
+
+  function getTodayISO() {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+  }
+
+  function isDeadlinePassed() {
+    if (!recheckConfig.deadline) return false;
+    return getTodayISO() > recheckConfig.deadline;
+  }
+
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function normalizeKey(str) {
+    return String(str || "").toLowerCase().replace(/[\s_\-.,()]+/g, "").trim();
+  }
+
+  function computeGrade(pct) {
+    if (pct >= 80) return "A+";
+    if (pct >= 70) return "A";
+    if (pct >= 60) return "A-";
+    if (pct >= 50) return "B";
+    if (pct >= 40) return "C";
+    if (pct >= 33) return "D";
+    return "F";
+  }
+
+  function findMatchingResultRecord(app) {
+    const targetRoll = String(app.rollReg || "").trim().toLowerCase();
+    const targetName = String(app.studentName || "").trim().toLowerCase();
+    const targetBranch = String(app.madrasah || "").trim().toLowerCase();
+    const targetClass = String(app.className || "").trim().toLowerCase();
+
+    const collections = [];
+    try {
+      if (typeof store !== "undefined") {
+        if (Array.isArray(store.results)) collections.push({ list: store.results, pathPrefix: "jtm_portal/results" });
+        if (store.years && typeof store.years === "object") {
+          Object.entries(store.years).forEach(([yrKey, yrObj]) => {
+            if (Array.isArray(yrObj?.results)) {
+              collections.push({ list: yrObj.results, pathPrefix: `jtm_portal/years/${yrKey}/results` });
+            }
+          });
+        }
+      }
+    } catch (e) {}
+
+    for (const col of collections) {
+      const idx = col.list.findIndex((r) => {
+        if (!r || typeof r !== "object") return false;
+        const rRoll = String(r.roll || r.rollNo || r.roll_number || r.reg || "").trim().toLowerCase();
+        const rName = String(r.studentName || r.name || "").trim().toLowerCase();
+        const rBranch = String(r.branch || r.madrasah || "").trim().toLowerCase();
+        const rClass = String(r.className || r.class || r.grade || "").trim().toLowerCase();
+
+        const rollMatch = targetRoll && rRoll === targetRoll;
+        const nameMatch = !targetRoll && targetName && rName === targetName;
+        if (!rollMatch && !nameMatch) return false;
+
+        if (targetBranch && rBranch && !rBranch.includes(targetBranch) && !targetBranch.includes(rBranch)) return false;
+        if (targetClass && rClass && !rClass.includes(targetClass) && !targetClass.includes(rClass)) return false;
+        return true;
+      });
+      if (idx !== -1) {
+        return { list: col.list, index: idx, record: col.list[idx], pathPrefix: col.pathPrefix };
+      }
+    }
+    return null;
+  }
+
+  function extractSubjectMarkFromRecord(record, subjectLabel) {
+    if (!record || typeof record !== "object") return "";
+    const target = normalizeKey(subjectLabel);
+
+    if (record.marks && typeof record.marks === "object") {
+      for (const [k, v] of Object.entries(record.marks)) {
+        if (normalizeKey(k) === target || normalizeKey(k).includes(target) || target.includes(normalizeKey(k))) {
+          return typeof v === "object" ? (v.mark ?? v.score ?? "") : v;
+        }
+      }
+    }
+    if (Array.isArray(record.subjects)) {
+      const found = record.subjects.find((s) => normalizeKey(s?.name || s?.subject) === target);
+      if (found) return found.mark ?? found.score ?? "";
+    }
+    for (const [k, v] of Object.entries(record)) {
+      if (normalizeKey(k) === target) return v;
+    }
+    return "";
+  }
+
+  function applyMarksToRecord(record, updatedMarksMap) {
+    if (!record.marks || typeof record.marks !== "object") record.marks = {};
+
+    Object.entries(updatedMarksMap).forEach(([subName, newMark]) => {
+      const num = Number(newMark);
+      if (Number.isNaN(num)) return;
+      const target = normalizeKey(subName);
+
+      let matchedKey = null;
+      for (const k of Object.keys(record.marks)) {
+        if (normalizeKey(k) === target || normalizeKey(k).includes(target) || target.includes(normalizeKey(k))) {
+          matchedKey = k;
+          break;
+        }
+      }
+      if (matchedKey) {
+        if (typeof record.marks[matchedKey] === "object" && record.marks[matchedKey] !== null) {
+          record.marks[matchedKey].mark = num;
+        } else {
+          record.marks[matchedKey] = num;
+        }
+      } else {
+        record.marks[subName] = num;
+      }
+    });
+
+    const values = Object.values(record.marks)
+      .map((v) => Number(typeof v === "object" && v !== null ? (v.mark ?? v.score ?? NaN) : v))
+      .filter((n) => !Number.isNaN(n));
+
+    if (values.length) {
+      const total = values.reduce((a, b) => a + b, 0);
+      record.totalMarks = total;
+      const maxTotal = Number(record.fullMarks || record.totalPossible || values.length * 100);
+      if (maxTotal > 0) {
+        const pct = Number(((total / maxTotal) * 100).toFixed(2));
+        record.percentage = pct;
+        record.grade = computeGrade(pct);
+      }
+    }
+    record.recheckedAt = Date.now();
+  }
+
+  function collectBranchesAndClasses() {
+    const branches = [];
+    const classes = new Set([
+      "special grade", "Grade 6th", "Middle P1", "Middle P2",
+      "1st year", "2nd year", "3rd year", "4th year", "5th year", "6th year", "7th year", "Final year"
+    ]);
+    try {
+      if (typeof store !== "undefined" && store.years) {
+        Object.values(store.years).forEach((yr) => {
+          (yr.branches || []).forEach((b) => {
+            const name = typeof b === "string" ? b : b.name;
+            if (name && !branches.includes(name)) branches.push(name);
+          });
+          (yr.classes || []).forEach((c) => classes.add(c));
+        });
+      }
+    } catch (e) {}
+    return { branches, classes: Array.from(classes) };
+  }
+
+  function populateRecheckFormDropdowns() {
+    const { branches, classes } = collectBranchesAndClasses();
+    const madSel = document.getElementById("jtmRecheckMadrasah");
+    const clsSel = document.getElementById("jtmRecheckClass");
+    if (madSel) {
+      const opts = ['<option value="">-- মাদ্রাসা নির্বাচন করুন --</option>'];
+      branches.forEach((b) => opts.push(`<option value="${esc(b)}">${esc(b)}</option>`));
+      if (!branches.length) opts.push('<option value="কেন্দ্রীয় শাখা">কেন্দ্রীয় শাখা</option>');
+      madSel.innerHTML = opts.join("");
+    }
+    if (clsSel) {
+      clsSel.innerHTML = classes.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    }
+  }
+
+  function syncRecheckUI() {
+    const expired = isDeadlinePassed();
+    document.querySelectorAll(".jtm-recheck-bounce-btn").forEach((btn) => {
+      btn.classList.toggle("expired", expired);
+      btn.textContent = expired ? "রিচেক রেজাল্ট (সময় শেষ)" : "রিচেক রেজাল্ট";
+    });
+
+    const banner = document.getElementById("jtmRecheckDeadlineBanner");
+    const submitBtn = document.getElementById("jtmSubmitRecheckBtn");
+    if (banner) {
+      if (recheckConfig.deadline) {
+        banner.className = expired ? "alert alert-warn" : "alert alert-info";
+        banner.innerHTML = expired
+          ? `আবেদনের শেষ তারিখ (<strong>${esc(recheckConfig.deadline)}</strong>) অতিক্রম করেছে।`
+          : `রিচেক রেজাল্ট আবেদনের শেষ তারিখ: <strong>${esc(recheckConfig.deadline)}</strong>`;
+      } else {
+        banner.className = "alert alert-info";
+        banner.textContent = "আবেদনের শেষ তারিখ অ্যাডমিন কর্তৃক নির্ধারিত নয়।";
+      }
+    }
+    if (submitBtn) submitBtn.disabled = expired;
+
+    const bkEl = document.getElementById("jtmDisplayBkashNum");
+    const ngEl = document.getElementById("jtmDisplayNagadNum");
+    if (bkEl) bkEl.textContent = recheckConfig.bkash || "নির্ধারিত নয়";
+    if (ngEl) ngEl.textContent = recheckConfig.nagad || "নির্ধারিত নয়";
+
+    const cfgBk = document.getElementById("jtmCfgBkashInput");
+    const cfgNg = document.getElementById("jtmCfgNagadInput");
+    const cfgDl = document.getElementById("jtmCfgDeadlineInput");
+    if (cfgBk && document.activeElement !== cfgBk) cfgBk.value = recheckConfig.bkash || "";
+    if (cfgNg && document.activeElement !== cfgNg) cfgNg.value = recheckConfig.nagad || "";
+    if (cfgDl && document.activeElement !== cfgDl) cfgDl.value = recheckConfig.deadline || "";
+  }
+
+  function openRecheckApplyModal() {
+    populateRecheckFormDropdowns();
+    syncRecheckUI();
+    document.getElementById("jtmRecheckApplyModal").classList.remove("jtm-hidden");
+  }
+
+  function findPrimaryMarksheetContainer() {
+    const byId = document.querySelector(
+      "#marksheetView, #marksheetCard, #resultCard, #resultView, .marksheet-container, .marksheet-card"
+    );
+    if (byId && byId.offsetParent !== null) return byId;
+
+    const all = Array.from(document.querySelectorAll("section, article, .panel, .card, .modal-box, div")).filter((el) => {
+      if (el.closest("#jtmRecheckApplyModal, #jtmAdminRecheckModal, #jtmEditRecheckMarksModal, footer, nav")) return false;
+      if (el.offsetHeight < 180 || el.offsetWidth < 220) return false;
+      const txt = el.textContent || "";
+      return /মোট\s*নম্বর|শতকরা\s*নম্বর|ফলাফল|গ্রেড|marksheet/i.test(txt) && !!el.querySelector("table");
+    });
+
+    if (!all.length) return null;
+    all.sort((a, b) => a.querySelectorAll("*").length - b.querySelectorAll("*").length);
+    return all[0];
+  }
+
+  function printLiveMarksheetFullA4() {
+    const target = activeMarksheetEl || findPrimaryMarksheetContainer();
+    if (!target) {
+      window.print();
+      return;
+    }
+
+    const hiddenNodes = [];
+    const ancestors = new Set();
+    let cur = target;
+    while (cur && cur !== document.body) {
+      ancestors.add(cur);
+      cur = cur.parentElement;
+    }
+
+    Array.from(document.body.children).forEach((child) => {
+      if (child.tagName === "SCRIPT" || child.tagName === "STYLE") return;
+      if (!ancestors.has(child) && child !== target) {
+        if (!child.classList.contains("jtm-print-hidden")) {
+          child.classList.add("jtm-print-hidden");
+          hiddenNodes.push(child);
+        }
+      }
+    });
+
+    target.classList.add("jtm-print-target");
+    document.body.classList.add("jtm-live-printing");
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      document.body.classList.remove("jtm-live-printing");
+      target.classList.remove("jtm-print-target");
+      hiddenNodes.forEach((n) => n.classList.remove("jtm-print-hidden"));
+      window.removeEventListener("afterprint", cleanup);
+    };
+
+    window.addEventListener("afterprint", cleanup);
+    setTimeout(() => {
+      window.print();
+      setTimeout(cleanup, 1800);
+    }, 120);
+  }
+
+  async function downloadSharpMarksheetImage() {
+    const target = activeMarksheetEl || findPrimaryMarksheetContainer();
+    if (!target || typeof html2canvas !== "function") {
+      alert("হাই-রেজুলেশন ইমেজ রেন্ডারারের জন্য Print/PDF (Save as PDF) ব্যবহার করুন।");
+      printLiveMarksheetFullA4();
+      return;
+    }
+
+    try {
+      const scale = Math.max(3, window.devicePixelRatio || 1);
+      const canvas = await html2canvas(target, {
+        scale,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: "#ffffff",
+        logging: false
+      });
+
+      const link = document.createElement("a");
+      link.download = `marksheet-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png", 1.0);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (err) {
+      alert("এক্সটার্নাল লোগো CORS বাধার কারণে সরাসরি PNG সেভ হয়নি; পরিষ্কার A4 PDF/Print খোলা হচ্ছে।");
+      printLiveMarksheetFullA4();
+    }
+  }
+
+  function cleanupDuplicateBarsAndEnhance() {
+    document.querySelectorAll(".jtm-marksheet-action-bar").forEach((bar) => bar.remove());
+
+    document.querySelectorAll("button, a").forEach((el) => {
+      if (el.closest("#jtmRecheckApplyModal, #jtmAdminRecheckModal, #jtmEditRecheckMarksModal")) return;
+      const t = (el.textContent || "").trim();
+      if (/পিডিএফ\s*ডাউনলোড|pdf\s*ডাউনলোড|download\s*pdf|ইমেজ\s*ডাউনলোড|image\s*download/i.test(t)) {
+        el.remove();
+      }
+    });
+
+    const target = findPrimaryMarksheetContainer();
+    if (!target) return;
+    activeMarksheetEl = target;
+
+    const bar = document.createElement("div");
+    bar.className = "jtm-marksheet-action-bar no-print";
+
+    const recheckBtn = document.createElement("button");
+    recheckBtn.type = "button";
+    recheckBtn.className = "jtm-recheck-bounce-btn" + (isDeadlinePassed() ? " expired" : "");
+    recheckBtn.textContent = isDeadlinePassed() ? "রিচেক রেজাল্ট (সময় শেষ)" : "রিচেক রেজাল্ট";
+    recheckBtn.addEventListener("click", openRecheckApplyModal);
+
+    const pdfPrintBtn = document.createElement("button");
+    pdfPrintBtn.type = "button";
+    pdfPrintBtn.className = "jtm-print-pdf-btn";
+    pdfPrintBtn.textContent = "পিডিএফ ডাউনলোড / প্রিন্ট (A4)";
+    pdfPrintBtn.addEventListener("click", printLiveMarksheetFullA4);
+
+    const imgBtn = document.createElement("button");
+    imgBtn.type = "button";
+    imgBtn.className = "jtm-img-dl-btn";
+    imgBtn.textContent = "ইমেজ ডাউনলোড (HD PNG)";
+    imgBtn.addEventListener("click", downloadSharpMarksheetImage);
+
+    bar.appendChild(recheckBtn);
+    bar.appendChild(pdfPrintBtn);
+    bar.appendChild(imgBtn);
+
+    target.insertAdjacentElement("afterend", bar);
+  }
+
+  function ensureAdminRecheckButton() {
+    const actionRow = document.querySelector("#dashboardSection .action-row");
+    if (!actionRow || document.getElementById("jtmAdminRecheckBtn")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "jtmAdminRecheckBtn";
+    btn.className = "btn btn-accent hidden";
+    btn.textContent = "রিচেক রেজাল্ট";
+    btn.addEventListener("click", () => {
+      syncRecheckUI();
+      renderAdminRecheckTable();
+      document.getElementById("jtmAdminRecheckModal").classList.remove("jtm-hidden");
+    });
+    actionRow.appendChild(btn);
+  }
+
+  function renderAdminRecheckTable() {
+    const tbody = document.getElementById("jtmAdminRecheckTableBody");
+    const label = document.getElementById("jtmRecheckCountLabel");
+    if (!tbody) return;
+    if (label) label.textContent = `${recheckApps.length}টি আবেদন`;
+
+    if (!recheckApps.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:18px;">কোনো রিচেক রেজাল্ট আবেদন জমা হয়নি।</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = recheckApps.map((app, i) => {
+      const status = app.status || "Pending";
+      const cls = status === "Completed" ? "jtm-status-completed" : status === "Approved" ? "jtm-status-approved" : "jtm-status-pending";
+      return `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${esc(app.date || "")}</td>
+          <td><strong>${esc(app.studentName || "-")}</strong><br/><small>${esc(app.rollReg || "-")}</small></td>
+          <td>${esc(app.madrasah || "")}</td>
+          <td>${esc(app.className || "")}</td>
+          <td>${esc(app.subjects || "")}</td>
+          <td><strong>${esc(app.paymentMethod || "")}</strong> — ৳${esc(app.paymentAmount || "0")}<br/><small>${esc(app.paymentTrx || "")}</small></td>
+          <td><span class="jtm-status-pill ${cls}">${esc(status)}</span></td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-warning btn-sm" onclick="window.__jtmEditRecheckApp('${esc(app.id)}')">এডিট</button>
+            <button type="button" class="btn btn-success btn-sm" onclick="window.__jtmSetRecheckStatus('${esc(app.id)}','Approved')">অনুমোদন</button>
+            <button type="button" class="btn btn-info btn-sm" onclick="window.__jtmSetRecheckStatus('${esc(app.id)}','Completed')">সম্পন্ন</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="window.__jtmDeleteRecheckApp('${esc(app.id)}')">মুছুন</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  window.__jtmEditRecheckApp = function (id) {
+    const app = recheckApps.find((a) => a.id === id);
+    if (!app) return;
+
+    document.getElementById("jtmEditAppId").value = app.id;
+    document.getElementById("jtmEditAppStatus").value = app.status || "Pending";
+    document.getElementById("jtmEditStudentMeta").innerHTML =
+      `<strong>ছাত্র:</strong> ${esc(app.studentName || "-")} | <strong>রোল/রেজি:</strong> ${esc(app.rollReg || "-")} | <strong>শাখা:</strong> ${esc(app.madrasah || "-")} | <strong>ক্লাস:</strong> ${esc(app.className || "-")}`;
+
+    const match = findMatchingResultRecord(app);
+    const subjects = String(app.subjects || "")
+      .split(/[,،\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const container = document.getElementById("jtmEditSubjectsContainer");
+    const listToRender = subjects.length ? subjects : ["সাবজেক্ট"];
+
+    container.innerHTML = listToRender.map((sub, idx) => {
+      const syncedVal = app.updatedMarks && app.updatedMarks[sub] !== undefined
+        ? app.updatedMarks[sub]
+        : (match ? extractSubjectMarkFromRecord(match.record, sub) : "");
+      return `
+        <div class="jtm-edit-sub-card">
+          <label style="display:block; font-weight:700; margin-bottom:6px; color:#0f4c3a;">${esc(sub)}</label>
+          <input type="number" step="0.5" min="0" max="200"
+            class="jtm-edit-mark-input"
+            data-subject="${esc(sub)}"
+            data-index="${idx}"
+            value="${esc(syncedVal)}"
+            placeholder="নতুন নম্বর লিখুন" />
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("jtmEditRecheckMarksModal").classList.remove("jtm-hidden");
+  };
+
+  document.getElementById("jtmEditRecheckMarksForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.getElementById("jtmEditAppId").value;
+    const app = recheckApps.find((a) => a.id === id);
+    if (!app) return;
+
+    const updatedMarks = {};
+    document.querySelectorAll("#jtmEditSubjectsContainer .jtm-edit-mark-input").forEach((inp) => {
+      const sub = inp.getAttribute("data-subject");
+      const val = inp.value.trim();
+      if (sub && val !== "") updatedMarks[sub] = Number(val);
+    });
+
+    app.updatedMarks = { ...(app.updatedMarks || {}), ...updatedMarks };
+    app.status = document.getElementById("jtmEditAppStatus").value || "Completed";
+    saveAppRemote(app);
+
+    const match = findMatchingResultRecord(app);
+    const db = initFirebaseIfReady();
+    if (match && Object.keys(updatedMarks).length) {
+      applyMarksToRecord(match.record, updatedMarks);
+      try {
+        if (typeof saveStore === "function") saveStore();
+      } catch (err) {}
+
+      if (db) {
+        const recKey = match.record.id || match.record.roll || match.record.rollNo || String(match.index);
+        db.ref(`${match.pathPrefix}/${recKey}`).set(match.record).catch(() => {});
+        if (match.pathPrefix === "jtm_portal/results") {
+          db.ref("jtm_portal/results").set(match.list).catch(() => {});
+        }
+      }
+    }
+
+    document.getElementById("jtmEditRecheckMarksModal").classList.add("jtm-hidden");
+    renderAdminRecheckTable();
+    alert(match
+      ? "সাবজেক্টের নম্বর আপডেট ও Firebase রেজাল্টের সাথে সিঙ্ক হয়েছে!"
+      : "আবেদনের নম্বর সংরক্ষিত হয়েছে। (ফায়ারবেসে ম্যাচিং রোল/নাম পাওয়া গেলে রেজাল্ট সিঙ্ক হবে।)");
+  });
+
+  window.__jtmSetRecheckStatus = function (id, status) {
+    const item = recheckApps.find((a) => a.id === id);
+    if (!item) return;
+    item.status = status;
+    saveAppRemote(item);
+    renderAdminRecheckTable();
+  };
+
+  window.__jtmDeleteRecheckApp = function (id) {
+    if (!confirm("এই রিচেক আবেদনটি মুছে ফেলতে চান?")) return;
+    recheckApps = recheckApps.filter((a) => a.id !== id);
+    deleteAppRemote(id);
+    renderAdminRecheckTable();
+  };
+
+  document.querySelectorAll(".jtm-pay-copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-copy-target");
+      const val = (document.getElementById(targetId)?.textContent || "").trim();
+      if (!val || val === "নির্ধারিত নয়") {
+        alert("অ্যাডমিন এখনো এই নম্বর সেট করেননি।");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      const old = btn.textContent;
+      btn.textContent = "কপি হয়েছে ✓";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    });
+  });
+
+  document.getElementById("jtmCloseRecheckApply")?.addEventListener("click", () => {
+    document.getElementById("jtmRecheckApplyModal").classList.add("jtm-hidden");
+  });
+  document.getElementById("jtmCancelRecheckApply")?.addEventListener("click", () => {
+    document.getElementById("jtmRecheckApplyModal").classList.add("jtm-hidden");
+  });
+  document.getElementById("jtmCloseAdminRecheck")?.addEventListener("click", () => {
+    document.getElementById("jtmAdminRecheckModal").classList.add("jtm-hidden");
+  });
+  document.getElementById("jtmCloseEditMarks")?.addEventListener("click", () => {
+    document.getElementById("jtmEditRecheckMarksModal").classList.add("jtm-hidden");
+  });
+  document.getElementById("jtmCancelEditMarks")?.addEventListener("click", () => {
+    document.getElementById("jtmEditRecheckMarksModal").classList.add("jtm-hidden");
+  });
+
+  document.getElementById("jtmAdminRecheckConfigForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    recheckConfig = {
+      bkash: (document.getElementById("jtmCfgBkashInput").value || "").trim(),
+      nagad: (document.getElementById("jtmCfgNagadInput").value || "").trim(),
+      deadline: (document.getElementById("jtmCfgDeadlineInput").value || "").trim()
+    };
+    saveConfigRemote();
+    syncRecheckUI();
+    alert("বিকাশ/নগদ নাম্বার ও আবেদনের শেষ তারিখ সংরক্ষণ করা হয়েছে।");
+  });
+
+  document.getElementById("jtmRecheckApplyForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (isDeadlinePassed()) {
+      alert("রিচেক রেজাল্ট আবেদনের শেষ তারিখ পার হয়ে গেছে।");
+      return;
+    }
+    const item = {
+      id: "rc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      date: getTodayISO(),
+      createdAt: Date.now(),
+      madrasah: document.getElementById("jtmRecheckMadrasah").value.trim(),
+      className: document.getElementById("jtmRecheckClass").value.trim(),
+      studentName: document.getElementById("jtmRecheckStudentName").value.trim(),
+      rollReg: document.getElementById("jtmRecheckRollReg").value.trim(),
+      subjects: document.getElementById("jtmRecheckSubjects").value.trim(),
+      paymentMethod: document.getElementById("jtmPaymentMethod").value,
+      paymentAmount: document.getElementById("jtmPaymentAmount").value.trim(),
+      paymentTrx: document.getElementById("jtmPaymentTrx").value.trim(),
+      status: "Pending"
+    };
+    recheckApps.unshift(item);
+    saveAppRemote(item);
+    e.target.reset();
+    document.getElementById("jtmRecheckApplyModal").classList.add("jtm-hidden");
+    renderAdminRecheckTable();
+    alert("আপনার রিচেক রেজাল্ট আবেদন সফলভাবে জমা হয়েছে!");
+  });
+
+  let debounceTimer = null;
+  const observer = new MutationObserver((mutations) => {
+    const onlyOurs = mutations.every((m) => {
+      const t = m.target;
+      return t && t.closest && t.closest(".jtm-marksheet-action-bar");
+    });
+    if (onlyOurs) return;
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      cleanupDuplicateBarsAndEnhance();
+      ensureAdminRecheckButton();
+    }, 200);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  setInterval(() => {
+    initFirebaseIfReady();
+    ensureAdminRecheckButton();
+    const adminBtn = document.getElementById("jtmAdminRecheckBtn");
+    if (adminBtn) {
+      const isAdmin = typeof session !== "undefined" && session && session.role === "admin";
+      adminBtn.classList.toggle("hidden", !isAdmin);
+    }
+  }, 1000);
+
+  initFirebaseIfReady();
+  ensureAdminRecheckButton();
+  syncRecheckUI();
+  cleanupDuplicateBarsAndEnhance();
+})();
+</script>
+<!-- ==================== END COMPLETE RECHECK RESULT MODULE ==================== -->
+
 </body>
 </html>
